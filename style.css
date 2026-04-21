@@ -1,0 +1,104 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #333;
+}
+
+.app {
+  text-align: center;
+  width: 380px;
+}
+
+header {
+  margin-bottom: 20px;
+  color: white;
+}
+
+.subtitle {
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  transition: 0.4s ease;
+  animation: fadeIn 0.6s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+input, select, button {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 15px;
+}
+
+input, select {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+button {
+  background: #5563DE;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #3944BC;
+  transform: scale(1.03);
+}
+
+button.secondary {
+  background: #ccc;
+  color: #000;
+}
+
+.menu-list {
+  margin-top: 15px;
+  text-align: left;
+}
+
+.menu-item {
+  background: rgba(255, 255, 255, 0.8);
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+a {
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}

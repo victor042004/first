@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Canteen System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🍴 Smart Canteen System</h1>
+      <p class="subtitle">Quick. Smart. Delicious.</p>
+    </header>
+
+    <main id="mainContainer">
+      <!-- LOGIN SECTION -->
+      <section id="loginSection" class="card active">
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <select id="loginRole">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+        <button onclick="login()">Login</button>
+        <p>Don’t have an account? <a href="#" onclick="switchSection('register')">Register</a></p>
+      </section>
+
+      <!-- REGISTER SECTION -->
+      <section id="registerSection" class="card hidden">
+        <h2>Register</h2>
+        <input type="text" id="regName" placeholder="Full Name" required>
+        <input type="email" id="regEmail" placeholder="Email" required>
+        <input type="password" id="regPassword" placeholder="Password" required>
+        <button onclick="register()">Register</button>
+        <p>Already a user? <a href="#" onclick="switchSection('login')">Login</a></p>
+      </section>
+
+      <!-- USER DASHBOARD -->
+      <section id="userDashboard" class="card hidden">
+        <h2>Welcome, <span id="userName"></span> 👋</h2>
+        <div class="menu-list" id="userMenuList"></div>
+        <button class="secondary" onclick="logout()">Logout</button>
+      </section>
+
+      <!-- ADMIN DASHBOARD -->
+      <section id="adminDashboard" class="card hidden">
+        <h2>Admin Panel 🧑‍💼</h2>
+        <div class="menu-list" id="adminMenuList"></div>
+        <button onclick="addItem()">➕ Add Item</button>
+        <button class="secondary" onclick="logout()">Logout</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
