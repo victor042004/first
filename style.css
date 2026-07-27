@@ -1,92 +1,138 @@
-* {
+body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-
-body {
   font-family: "Poppins", sans-serif;
-  background: linear-gradient(135deg, #74ABE2, #5563DE);
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  color: #333;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1198, #9face6); 
+  transition: background 1s ease-in-out;
+}
+
+body.sunny {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+body.cloudy {
+  background: linear-gradient(135deg, #bdc3c7, #2c3e50);
+}
+
+body.rainy {
+  background: linear-gradient(135deg, #3a7bd5, #3a6073);
+}
+
+body.snowy {
+  background: linear-gradient(135deg, #e6dada, #274046);
+}
+
+body.default {
+  background: linear-gradient(135deg, #74ebd5, #9face6);
 }
 
 .app {
-  text-align: center;
-  width: 380px;
-}
-
-header {
-  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 25px 35px;
   color: white;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+  box-shadow: 0px 8px 30px rgba(0,0,0,0.4);
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  transition: transform 0.3s;
 }
 
-.subtitle {
-  font-weight: 400;
-  opacity: 0.9;
+.app:hover {
+  transform: scale(1.02);
 }
 
-.card {
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  border-radius: 15px;
-  padding: 25px;
-  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
-  transition: 0.4s ease;
-  animation: fadeIn 0.6s ease;
+h1 {
+  margin-bottom: 15px;
+}
+
+input {
+  padding: 10px;
+  width: 55%;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #6c63ff;
+  color: white;
+  cursor: pointer;
+  margin-left: 5px;
+  transition: background 0.3s, transform 0.3s;
+}
+
+button:hover {
+  background: #574bff;
+  transform: scale(1.05);
+}
+
+#error {
+  color: #ff4d4d;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+#loading {
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #6c63ff;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .hidden {
   display: none;
 }
 
-input, select, button {
-  width: 100%;
-  margin: 10px 0;
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  outline: none;
-  font-size: 15px;
+.forecast {
+  margin-top: 20px;
 }
 
-input, select {
-  background: rgba(255, 255, 255, 0.9);
-}
-
-button {
-  background: #5563DE;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-button:hover {
-  background: #3944BC;
-  transform: scale(1.03);
-}
-
-button.secondary {
-  background: #ccc;
-  color: #000;
-}
-
-.menu-list {
-  margin-top: 15px;
-  text-align: left;
-}
-
-.menu-item {
-  background: rgba(255, 255, 255, 0.8);
-  margin: 8px 0;
-  padding: 10px;
-  border-radius: 8px;
+.forecast-cards {
   display: flex;
-  justify-content: space-between;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  border-radius: 15px;
+  width: 90px;
+  color: white;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.05);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#temperature {
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-top: 10px;
+  animation: fadeIn 1s ease;
 }
 
 @keyframes fadeIn {
@@ -94,11 +140,8 @@ button.secondary {
   to { opacity: 1; transform: translateY(0); }
 }
 
-a {
-  color: #000;
-  font-weight: 500;
-  text-decoration: none;
-}
-a:hover {
-  text-decoration: underline;
+#description {
+  font-size: 1.2rem;
+  margin-top: 5px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.9);
 }
